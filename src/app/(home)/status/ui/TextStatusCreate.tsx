@@ -1,4 +1,5 @@
 import { ArrowLeft, X, Send } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
 import { mutate } from "swr";
 import useSWRMutation from "swr/mutation";
@@ -19,6 +20,7 @@ export function TextStatusCreate({ onClose, onBack }: { onClose: () => void, onB
     const [duration, setDuration] = useState(5);
     const textAreaRef = useRef<HTMLTextAreaElement>(null)
     const { trigger, isMutating } = useSWRMutation("/api/status", uploadTextStatus)
+    const router = useRouter()
 
     useEffect(() => {
         if (textAreaRef.current) {
@@ -33,6 +35,7 @@ export function TextStatusCreate({ onClose, onBack }: { onClose: () => void, onB
             await trigger({ text, duration })
             mutate('/api/status')
             onClose()
+            router.refresh()
         } catch (error) {
             console.error(error)
             alert("Failed to post status")

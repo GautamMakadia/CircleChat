@@ -14,3 +14,5 @@ export * from "./sql/getChatsByUser"
 export * from "./sql/getStatus"
 
 export * from "./sql/searchUserByName"
+
+export * from "./sql/searchUserForGroup"

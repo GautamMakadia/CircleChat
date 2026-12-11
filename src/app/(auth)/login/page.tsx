@@ -47,7 +47,7 @@ export default function LoginPage() {
     return <form onSubmit={onSubmit} id="login-form"
         className="flex flex-col items-center-safe w-xs outline-2 outline-neutral-100 rounded-2xl p-5">
 
-        <h1 className=" mt-2 mb-5 text-3xl font-medium text-gray-700 text-center">Circle Chat Login</h1>
+        <h1 className=" mt-2 mb-5 text-4xl font-semibold text-gray-700 text-center">Circle Chat Login</h1>
 
         <div id="form-controlls" className="flex flex-col items-center gap-3">
             <InputGroup lable="Email" htmlFor="email">

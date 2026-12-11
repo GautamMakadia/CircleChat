@@ -16,7 +16,7 @@ import path from "node:path";
 import { access, mkdir, writeFile } from "node:fs/promises";
 import { generateThumbnail } from "@/lib/message";
 import { MediaContent, MediaResponse, mediaSelect, messageSelect } from "@/types/message";
-import { saveMediaFile, saveMediaFileData } from "@/lib/file";
+import { saveMediaFileData } from "@/lib/file";
 
 const dev = process.env.NODE_ENV !== "production";
 const port = parseInt(process.env.PORT || "3000", 10);

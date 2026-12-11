@@ -69,7 +69,7 @@ export function ChatView({ userId, initialMessages }: ChatViewProp) {
             socket?.off("newMessage", handleNewMessage)
             socket?.emit("leaveChat", chatId);
         };
-    }, [chatId]);
+    }, [chatId, socket]);
 
     useEffect(() => {
         messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });

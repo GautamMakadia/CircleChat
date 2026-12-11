@@ -5,7 +5,7 @@ import InputGroup from "../_components/input-group";
 import useSWRMutation from "swr/mutation";
 import { FormEvent } from "react";
 import "./style.css";
-import { Key } from "swr";
+import Link from "next/link";
 
 // Utility to generate a SHA-256 hash on the client
 async function generateSHA256(message: string) {
@@ -64,9 +64,9 @@ export default function SignupPage() {
         <form
             onSubmit={onSubmit}
             id="signup-form"
-            className="flex flex-col items-center-safe w-xs outline-2 outline-neutral-100 rounded-2xl p-5"
+            className="flex flex-col items-center-safe w-s outline-2 outline-neutral-100 rounded-2xl p-5"
         >
-            <h1 className="mt-2 mb-5 text-3xl font-medium text-gray-700 text-center">Circle Chat Signup</h1>
+            <h1 className="mt-2 mb-5 text-4xl font-semibold text-gray-700 text-center">Circle Chat Signup</h1>
 
             <div id="form-controlls" className="flex flex-col gap-3 w-full">
                 <InputGroup lable="Name" htmlFor="name">
@@ -117,6 +117,8 @@ export default function SignupPage() {
                     disabled={isMutating}
                     value={isMutating ? "Signing up..." : "Sign Up"}
                 />
+                <Link href={"/login"} className="py-1 mt-1 w-full text-center hover:text-blue-700">Login</Link>
+
             </div>
 
             <div className="text-center mt-3">

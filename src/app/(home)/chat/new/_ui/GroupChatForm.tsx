@@ -32,13 +32,12 @@ export function GroupChatForm() {
     const socket = useSocket();
     const router = useRouter();
 
-    const me = useMe()
 
     const {
         data: users,
         error,
         isLoading
-    } = useSWR<UserSearchResult[]>(searchDebounce ? `/api/user?q=${searchDebounce}` : null, fetcher);
+    } = useSWR<UserSearchResult[]>(searchDebounce ? `/api/user/g?q=${searchDebounce}` : null, fetcher);
 
     // Listen for the created chat to redirect, similar to DirectChat
     useEffect(() => {
@@ -123,7 +122,7 @@ export function GroupChatForm() {
                             onChange={(e) => setName(e.target.value)}
                             placeholder="e.g. Weekend Plan"
                             required
-                            className="outline outline-gray-300 bg-white rounded-lg px-3 py-2 text-lg hover:outline-blue-600 focus:outline-blue-600 focus:outline-2 transition-all"
+                            className="outline outline-gray-300 bg-white rounded-lg px-3 py-2 text-lg hover:outline-blue-800 focus:outline-blue-800 focus:outline-2 transition-all"
                         />
                     </div>
 
@@ -135,7 +134,7 @@ export function GroupChatForm() {
                             value={description}
                             onChange={(e) => setDescription(e.target.value)}
                             placeholder="What is this group for?"
-                            className="outline outline-gray-300 bg-white rounded-lg px-3 py-2 text-lg hover:outline-blue-600 focus:outline-blue-600 focus:outline-2 transition-all"
+                            className="outline outline-gray-300 bg-white rounded-lg px-3 py-2 text-lg hover:outline-blue-800 focus:outline-blue-800 focus:outline-2 transition-all"
                         />
                     </div>
 
@@ -146,7 +145,7 @@ export function GroupChatForm() {
                             id="profile"
                             accept="image/*"
                             onChange={handleFileChange}
-                            className="outline outline-gray-300 bg-white rounded-lg px-3 py-2 hover:outline-blue-600 focus:outline-blue-600 transition-all file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer"
+                            className="outline outline-gray-300 bg-white rounded-lg px-3 py-2 hover:outline-blue-800 focus:outline-blue-800 transition-all file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer"
                         />
                     </div>
                 </div>
@@ -162,7 +161,7 @@ export function GroupChatForm() {
                         value={searchTerm}
                         placeholder="Search Users by name..."
                         onChange={(e) => setSearchTerm(e.target.value)}
-                        className="w-full bg-neutral-50 outline-gray-300 text-lg text-neutral-800 px-4 py-2 rounded-xl outline hover:outline-blue-600 focus:outline-blue-600 focus:outline-2 transition-all"
+                        className="w-full bg-neutral-50 outline-gray-300 text-lg text-neutral-800 px-4 py-2 rounded-xl outline hover:outline-blue-800 focus:outline-blue-800 focus:outline-2 transition-all"
                     />
 
                     <div className="w-full flex flex-col gap-2 mt-2 items-center min-h-[200px]">

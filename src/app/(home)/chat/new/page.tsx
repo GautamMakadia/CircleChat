@@ -1,10 +1,8 @@
 "use client"
 import { useState } from "react";
 import { BackButton } from "./_ui/BackButton";
-import { ChatType } from "@/prisma/generated/enums";
 import { DirectChat } from "./_ui/DirectChat";
 import { GroupChatForm } from "./_ui/GroupChatForm";
-import { Gruppo } from "next/font/google";
 
 export default function NewChat() {
     const [isGroup, setIsGroup] = useState(false)

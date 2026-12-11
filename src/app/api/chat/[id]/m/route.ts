@@ -1,4 +1,5 @@
 import * as messageService from "@/service/messages.service";
+import { NextResponse } from "next/server";
 
 export async function GET(request: Request, ctx: RouteContext<"/api/chat/[id]/m">) {
 
@@ -6,10 +7,5 @@ export async function GET(request: Request, ctx: RouteContext<"/api/chat/[id]/m"
 
     const messages = await messageService.findMessagesByChatId(id);
 
-    return new Response(JSON.stringify(messages), {
-        status: 200,
-        headers: {
-            "Content-Type": "application/json"
-        }
-    });
+    return NextResponse.json(messages)
 }

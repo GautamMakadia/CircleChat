@@ -99,7 +99,7 @@ function UserItem({
 
         {
             user.profile ? (
-                <Image width={50} height={50} alt="user profile" src={user.profile} unoptimized className="size-12 rounded-full outline outline-gray-400 text-gray-700" />
+                <Image width={50} height={50} alt="user profile" src={user.profile} unoptimized className="size-12 rounded-full outline outline-gray-400 text-gray-700 object-cover" />
             ) : <span className="p-3 size-12 text-center bg-blue-100 rounded-full text-4xl font-semibold" >{user.name.at(0)?.toUpperCase()}</span>
         }
         <div className="text-xl text-neutral-800 font-medium">{user.name}</div>

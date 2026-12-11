@@ -21,7 +21,6 @@ export async function GET() {
 export async function POST(request: NextRequest) {
     const userId = (await headers()).get("x-user-id")!
     const { themId }: CreateDirectChat = await request.json()
-    const socket: SocketIOClient = io({ withCredentials: true })
 
     try {
         const chat = await chatService.checkDirectChatExistOrNot(userId, themId)
@@ -34,7 +33,6 @@ export async function POST(request: NextRequest) {
         console.log({ userId, themId })
         const newChat = await chatService.createDirectChat(userId, themId)
 
-        socket.emit("createDirectChat", )
         return NextResponse.json(newChat)
     } catch (err) {
         console.log(err as Error)

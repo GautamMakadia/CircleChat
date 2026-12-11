@@ -26,7 +26,7 @@ export default async function ChatPage({ params }: ChatPageProps) {
     const chat = await chatService.getChatByIdAndUser(chatId, userId)
 
     return (
-        <Suspense fallback={<span>Fetchig Chat</span>}>
+        <Suspense fallback={<span>Fetchig Chat...</span>}>
             <div className="flex flex-col items-center h-full">
                 <div id="chat-topbar"
                     className="flex flex-row items-center gap-2 p-1 w-full border-b bg-gray-100 border-b-gray-300">

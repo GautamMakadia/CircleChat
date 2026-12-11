@@ -41,7 +41,7 @@ export default async function proxy(request: NextRequest) {
         const user = await userService.checkUserExistById(payload.id)
 
         if (!user) {
-            await deleteSession(request)
+            await deleteSession()
             return NextResponse.redirect(new URL("/login", request.url))
         }
 

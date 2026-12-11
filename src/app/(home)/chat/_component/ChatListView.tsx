@@ -5,13 +5,11 @@ import { extractTime } from "@/lib/date";
 import { fetcher } from "@/lib/fetcher";
 import { Chat } from "@/prisma/generated/client"
 import { DefaultProps } from "@/types/html";
-import { SocketIOClient } from "@/types/socket";
 import { MessageCirclePlus, UserCircleIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { io } from "socket.io-client";
 import useSWR from "swr";
 
 export function ChatListView() {
